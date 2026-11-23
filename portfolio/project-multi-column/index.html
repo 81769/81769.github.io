@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+<title>Felipe Vargas | Portfolio Project | Multi-column layout gallery</title>
+<meta name="description" content="A gallery of responsive multi-column layouts">
+  
+   <!-- Tailwind CSS (include once per page) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- All the page's CSS goes in this one style element. -->
+    <style type="text/tailwindcss">
+
+        /* Paste CSS styles here */
+/* ===== Split section ===== */
+
+@layer components {
+
+    .split {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+    }
+
+    /* Two columns from lg (1024px): text and image side by side,
+       vertically centred. Below lg they stack, image first. */
+    .split-grid {
+        @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+    }
+
+    /* Text column. In the HTML the text comes first (logical reading
+       order); CSS order controls where the image appears. */
+    .split-text {
+        @apply w-full text-lg;
+    }
+
+    .split-media {
+        @apply order-first lg:order-none;
+    }
+
+    /* "Image on left": add split-reverse to the section */
+    .split-reverse .split-media {
+        @apply lg:order-first;
+    }
+
+    .split h2 {
+        @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .split p {
+        @apply mt-5 leading-relaxed;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .split h2 + p {
+        @apply mt-3;
+    }
+
+    /* Whatever comes first starts at the top */
+    .split-text > :first-child {
+        @apply mt-0;
+    }
+
+    /* Image: fills its column at its natural 4:3 shape */
+    .split-image {
+        @apply block h-auto w-full;
+    }
+
+    /* "Image fills column": add split-fill to the section. The image
+       runs edge to edge and is cropped to fit (object-cover); the text
+       keeps its padding. On phones the image sits on top at 4:3. */
+    .split-fill {
+        @apply p-0 md:p-0;
+    }
+
+    .split-fill .split-grid {
+        @apply max-w-none items-stretch gap-0 lg:min-h-[480px] lg:gap-0;
+    }
+
+    .split-fill .split-text {
+        @apply max-w-xl self-center justify-self-center px-6 py-16 md:px-12 md:py-20 lg:px-16;
+    }
+
+    .split-fill .split-media {
+        @apply relative aspect-[4/3] lg:aspect-auto;
+    }
+
+    .split-fill .split-image {
+        @apply absolute inset-0 h-full w-full object-cover;
+    }
+
+    /* Link: underlined in both states; its colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .split-link {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+    }
+
+    .split-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    /* Button: a link styled as a button; its shape and colours
+       are classes in the HTML. */
+    .split-buttons {
+        @apply mt-8 flex flex-wrap gap-4;
+    }
+
+    .split-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .split-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .split-button:hover .split-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .split-button:hover .split-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .split-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .split .split-badge + * {
+        @apply mt-0;
+    }
+
+}
+.section-selector-1 h2 {
+    font-family: 'Saira Condensed', sans-serif;
+    letter-spacing: 2px;
+}
+.section-selector-1 p {
+    font-family: 'Saira Condensed', sans-serif;
+    letter-spacing: 1px;
+    font-weight: 400
+}
+
+
+    </style>
+
+	<!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700&family=Playfair+Display:wght@400;700&family=Saira+Condensed:wght@700&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+    <!-- Pastes sections of main content below -->
+    <main>
+
+      <!-- Split section -->
+<section class="split bg-lime-300 section-selector-1">
+    <div class="split-grid">
+
+        <div class="split-text">
+            <span class="split-badge rounded-md font-bold bg-black text-white">OUR MISSION</span>
+            <h2 class="text-black font-bold text-5xl md:text-6xl">About us</h2>
+            <p class="text-black text-2xl">We help our clients reinvent their brands, products, and culture for a fast-changing and diverse world.</p>
+            <div class="split-buttons">
+                <a href="#" class="split-button rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+                    Read case studies
+                    <svg class="split-button-icon split-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="split-media">
+            <img class="split-image" src="assets/img/800x480-credit-card.jpg"Placeholder image width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+
+    </div>
+</section>
+ 
+
+    </main>
+
+</body>
+</html>
